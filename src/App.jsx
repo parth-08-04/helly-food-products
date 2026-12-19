@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/navbar";
 import Hero from "./components/hero";
@@ -61,12 +61,12 @@ function OwnerRoute() {
 
 function App() {
   return (
-    <BrowserRouter basename="/helly-food-products">
+    <HashRouter>
       <Routes>
         <Route path="/" element={<PublicWebsite />} />
         <Route path="/owner" element={<OwnerRoute />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 

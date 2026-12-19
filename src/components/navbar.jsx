@@ -9,8 +9,7 @@ function Navbar() {
   };
 
   // Base path matches the Vite GitHub Pages configuration
-  const dashboardUrl = `${import.meta.env.BASE_URL}owner`;
-
+  const dashboardUrl = `${import.meta.env.BASE_URL}#/owner`;
   return (
     <nav className="sticky top-0 z-50 border-b border-almond/80 bg-ivory/85 backdrop-blur-xl supports-[backdrop-filter]:bg-ivory/75 transition-all">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
