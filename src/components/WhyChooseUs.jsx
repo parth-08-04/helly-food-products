@@ -27,44 +27,59 @@ function WhyChooseUs() {
   ];
 
   return (
-    <section className="bg-[#f8f5ef] px-6 md:px-8 py-20">
-      <div className="max-w-7xl mx-auto">
+    <section className="relative overflow-hidden bg-linen border-t border-almond/70 px-5 sm:px-6 lg:px-8 py-20 md:py-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-72 w-[680px] rounded-full bg-gold/12 blur-3xl"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto">
 
         {/* Heading */}
-        <div className="text-center mb-14">
-          <p className="text-[#8b5e34] font-semibold uppercase tracking-[0.2em] mb-3">
-            Why Choose Us
-          </p>
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-3 mb-4">
+            <span className="h-px w-8 bg-gold"></span>
+            <p className="text-bronze text-xs font-semibold uppercase tracking-[0.22em]">
+              Why Choose Us
+            </p>
+            <span className="h-px w-8 bg-gold"></span>
+          </div>
 
-          <h2 className="text-4xl md:text-5xl font-bold text-[#3f2a18] mb-4">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-espresso tracking-tight mb-5">
             Built Around Quality & Trust
           </h2>
 
-          <p className="text-gray-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-stone-warm text-base sm:text-lg leading-relaxed">
             We focus on quality processing, consistent supply and
             dependable service for our wholesale customers.
           </p>
         </div>
 
         {/* Feature Cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
           {points.map((point) => (
             <div
               key={point.title}
-              className="bg-white p-7 rounded-2xl shadow-sm hover:shadow-lg transition duration-300"
+              className="group relative overflow-hidden bg-cream p-7 rounded-[1.5rem] border border-almond/90 shadow-warm transition duration-300 hover:-translate-y-1.5 hover:border-gold/60 hover:shadow-warm-lg"
             >
+              {/* Gold top hairline accent on hover */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-gold via-bronze to-walnut opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              />
+
               {/* Icon */}
-              <div className="w-14 h-14 flex items-center justify-center bg-[#ead9c4] rounded-xl text-2xl mb-5">
+              <div className="w-14 h-14 flex items-center justify-center rounded-2xl bg-gradient-to-br from-linen to-gold-light/60 text-2xl text-espresso ring-1 ring-gold/30 shadow-xs mb-6 transition duration-300 group-hover:scale-105">
                 {point.icon}
               </div>
 
               {/* Title */}
-              <h3 className="text-xl font-bold text-[#5c3b20] mb-3">
+              <h3 className="font-display text-xl font-bold text-espresso mb-3">
                 {point.title}
               </h3>
 
               {/* Description */}
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-stone-warm text-[15px] leading-relaxed">
                 {point.description}
               </p>
             </div>

@@ -1,5 +1,90 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-ivory: #fbf8f3;
+  --color-linen: #f3ece1;
+  --color-cream: #fffdfa;
+  --color-almond: #e5d8c5;
+  --color-sand: #d8c4a6;
+  --color-gold: #c89650;
+  --color-gold-light: #e7cfa8;
+  --color-bronze: #8a5a32;
+  --color-walnut: #5c381f;
+  --color-cocoa: #3b2415;
+  --color-espresso: #24160d;
+  --color-espresso-deep: #1b1009;
+  --color-stone-warm: #665547;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-cocoa);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle dot pattern texture for warm editorial backgrounds */
+.bg-subtle-dots {
+  background-image: radial-gradient(rgba(92, 56, 31, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle luxury card shadow */
+.shadow-warm {
+  box-shadow: 0 14px 36px -14px rgba(36, 22, 13, 0.12),
+    0 2px 6px -1px rgba(36, 22, 13, 0.04);
+}
+
+.shadow-warm-lg {
+  box-shadow: 0 28px 60px -20px rgba(36, 22, 13, 0.2),
+    0 6px 16px -4px rgba(36, 22, 13, 0.07);
+}
+
+/* Graceful initial entrance motion (never permanently hides content) */
+@keyframes softRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-rise {
+  animation: softRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-soft-rise-delay-1 {
+  animation: softRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-soft-rise-delay-2 {
+  animation: softRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-rise,
+  .animate-soft-rise-delay-1,
+  .animate-soft-rise-delay-2 {
+    animation: none;
+  }
 }
